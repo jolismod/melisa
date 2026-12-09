@@ -1,26 +1,16 @@
 // ===== 1. DATOS DE LA GALERÍA =====
 const galleryData = {
-    // 🌷 SECCIÓN "GUSTOS" (botón del menú)
     'cosas-meli': [
         { src: 'meli/loto.jfif', poem: 'Como la flor de loto, te elevas sobre cualquier obstáculo, hermosa y radiante en medio de todo. Eres pura y bella.' },
         { src: 'meli/astro.jpeg', poem: 'Aunque el universo sea infinito y esté lleno de estrellas, mi lugar favorito siempre será a tu lado.' },
         { src: 'meli/ger.jpg', poem: 'Tus colores favoritos iluminan mis días, recordándome lo mucho que te amo y lo feliz que me haces.' },
         { src: 'meli/pai.jpeg', poem: 'Cada momento a tu lado es un regalo, y cada recuerdo es un tesoro que guardo en mi corazón.' },
         { src: 'meli/regal1.jpeg', poem: 'Cada regalo es un pedacito de mi corazón que te entrego con todo mi amor. Espero que te guste mucho.' },
-
-        // 🍫 Su dulce favorito de ella: Kinder Delice
         { src: 'meli/gus_com.jfif', poem: 'El Kinder Delice es tu dulce favorito,\ncapas de chocolate y crema sin igual.\nY a mí me encanta verte sonreír\ncuando lo disfrutas sin pensar.\n\nCada bocado que te llevas a la boca\nme recuerda lo dulce que es tu corazón.\nPorque tú eres el dulce más perfecto\nque la vida me ha dado, mi amor.\n\nTe amo más que al Kinder Delice,\nmás que al azúcar, más que a la miel.\nY si tuviera que elegir un dulce para siempre,\nsin dudarlo, te elegiría a ti, mi bien.' },
-
-        // 🥭 Su bebida favorita de ella: Arizona de mango
         { src: 'meli/gus-b.jfif', poem: 'El Arizona de mango es tu bebida favorita,\nsu color dorado te hace sonreír.\nY a mí me encanta verte feliz,\ncon cada sorbo que das por ahí.\n\nCada trago te refresca la tarde,\ny a mí me refresca el alma verte así.\nPorque tú eres mi bebida preferida,\nla que me calma y me hace vivir.\n\nNo necesito lata ni botella,\nsolo tenerte cerca para ser feliz.\nTú eres mi elixir de cada día,\nmi Arizona de mango, mi amor sin fin.' },
-
-        // 🏐 Su deporte favorito de ella: Voleibol
         { src: 'meli/gus_dep.jfif', poem: 'En la cancha de voleibol tú brillas,\ncada saque, cada remate es pura magia.\nNo importa el marcador ni la estrategia,\nporque para mí tú ya eres la victoria.\n\nCuando saltas a la red, cuando bloqueas,\nmi corazón late al ritmo de tu pasión.\nEl voleibol es tu deporte favorito,\ny verte jugar es mi mayor adicción.\n\nCada punto que anotas es un latido,\ncada set que ganas, una emoción.\nPero el verdadero trofeo eres tú,\nmi campeona, la dueña de mi corazón.' },
-
-        // 💃 La danza de ella
         { src: 'meli/gus_danza.jfif', poem: 'Cuando bailas, el mundo se detiene,\ntus pies dibujan estrellas en el suelo.\nCada paso, cada giro, cada movimiento\nes un poema que llega hasta el cielo.\n\nBailaría contigo toda la vida,\naunque no sepa los pasos, aunque falle,\nporque lo importante no es la coreografía,\nsino el amor que en cada abrazo se instala.\n\nBailamos juntos el ritmo del corazón,\ntú y yo, sin música, sin prisa.\nPorque la mejor danza del mundo\nes la que bailamos con la mirada y con la risa.' }
     ],
-
     'mi-prioridad': [
         { src: 'meli/ft1.jpeg', poem: 'Eres mi prioridad número uno, mi pensamiento constante y la razón de mi sonrisa.' },
         { src: 'meli/ft2.jpeg', poem: 'Cada momento a tu lado es un regalo que atesoro en mi corazón.' },
@@ -108,18 +98,21 @@ function showView(viewId) {
 }
 
 function goToMenu() {
-    showView('main-menu');
+    showView('inicio-view');
     document.getElementById('photo-grid').innerHTML = '';
+    // Cierra la flor si se sale de la pestaña
+    if (isLotoOpen) setLotoState(false);
 }
 
 function openCategory(category) {
-    if (category === 'inicio') {
-        showView('inicio-view');
-        typeWriter();
-        return;
-    }
     if (category === 'cartas') {
         showView('cartas-view');
+        return;
+    }
+    if (category === 'animacion') {
+        showView('animacion-view');
+        // Abre la flor automáticamente al entrar
+        if (!isLotoOpen) setLotoState(true);
         return;
     }
 
@@ -145,7 +138,6 @@ function openCategory(category) {
             grid.appendChild(card);
         });
     }
-
     showView('category-view');
 }
 
@@ -169,7 +161,6 @@ function showPoem(imgElement) {
         const heart = document.createElement('div');
         heart.className = 'heart-particle';
         heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
-        
         heart.style.left = '50%';
         heart.style.top = '50%';
         
@@ -184,7 +175,6 @@ function showPoem(imgElement) {
         
         heartContainer.appendChild(heart);
     }
-
     triggerConfetti();
 }
 
@@ -208,12 +198,10 @@ function renderMusicList() {
     songs.forEach((song, index) => {
         const btn = document.createElement('button');
         btn.className = 'music-item' + (index === currentSongIndex && isPlaying ? ' playing' : '');
-        
         let icon = '🎵';
         if (index === currentSongIndex) {
             icon = isPlaying ? '⏸️' : '▶️';
         }
-        
         btn.innerHTML = `<span>${song.title}</span> <span>${icon}</span>`;
         btn.onclick = () => selectSong(index);
         list.appendChild(btn);
@@ -224,9 +212,7 @@ function updateCurrentSongDisplay() {
     const display = document.getElementById('current-song-display');
     const playPauseBtn = document.getElementById('play-pause-btn');
     const floatBtn = document.getElementById('music-btn');
-    
     display.innerText = `Reproduciendo: ${songs[currentSongIndex].title}`;
-    
     if (isPlaying) {
         playPauseBtn.innerHTML = '⏸️ Pausar';
         floatBtn.textContent = '⏸️';
@@ -354,7 +340,6 @@ function updateTimer() {
         timerElement.innerHTML = `❤️ Juntos desde hace: <br> ${days} días, ${hours} horas y ${minutes} min ❤️`;
     }
 }
-setInterval(updateTimer, 1000);
 
 function createFloatingHeart() {
     const heart = document.createElement('div');
@@ -371,7 +356,179 @@ function createFloatingHeart() {
     setTimeout(() => heart.remove(), 6000);
 }
 
-// ===== 9. INICIALIZACIÓN =====
+// =========================================================
+// ===== 9. LÓGICA DE LA ANIMACIÓN DE LA FLOR DE LOTO =====
+// =========================================================
+const NS = 'http://www.w3.org/2000/svg';
+const petalD = "M 0,0 C -35,-40 -40,-110 0,-160 C 40,-110 35,-40 0,0 Z";
+const layers = [
+    { angles: [-85,-65,-45,-22,0,22,45,65,85], scale: 1.15, fill: 'url(#petalOuter)', stroke: '#ff3388' },
+    { angles: [-75,-52,-28,28,52,75],          scale: 0.95, fill: 'url(#petalMid)',   stroke: '#ff5599' },
+    { angles: [-60,-35,35,60],                  scale: 0.75, fill: 'url(#petalInner)', stroke: '#ff77aa' }
+];
+const CLOSED_FACTOR = 0.15;
+const MAX_SPORES = 25;
+const lotus = document.getElementById('lotus');
+const lotusScene = document.getElementById('lotus-scene');
+const flowerWrap = document.getElementById('flowerWrap');
+const petals = [];
+let isLotoOpen = false;
+let heartLoopActive = false;
+const HEART_PATH = "M 12,21.35 l -1.45,-1.32 C 5.4,15.36 2,12.28 2,8.5 C 2,5.42 4.42,3 7.5,3 c 1.74,0 3.41,0.81 4.5,2.09 C 13.09,3.81 14.76,3 16.5,3 C 19.58,3 22,5.42 22,8.5 c 0,3.78 -3.4,6.86 -8.55,11.54 L 12,21.35 z";
+
+function setupLotus() {
+    if (!lotus) return;
+    layers.forEach(layer => {
+        layer.angles.forEach(angle => {
+            const path = document.createElementNS(NS, 'path');
+            path.setAttribute('d', petalD);
+            path.setAttribute('fill', layer.fill);
+            path.setAttribute('stroke', layer.stroke);
+            path.setAttribute('stroke-width', '1.2');
+            path.style.transformBox = 'fill-box';
+            path.style.transformOrigin = '50% 100%';
+            path.style.transform = `rotate(${angle * CLOSED_FACTOR}deg) scale(${layer.scale})`;
+            path.classList.add('petal');
+            path.dataset.targetAngle = angle;
+            path.dataset.scale = layer.scale;
+            lotus.appendChild(path);
+            petals.push(path);
+        });
+    });
+
+    // Click para abrir/cerrar
+    flowerWrap.addEventListener('click', () => setLotoState(!isLotoOpen));
+}
+
+function setLotoState(open) {
+    if (!lotusScene) return;
+    isLotoOpen = open;
+    lotusScene.classList.toggle('open', open);
+
+    petals.forEach(p => {
+        const target = parseFloat(p.dataset.targetAngle);
+        const scale  = parseFloat(p.dataset.scale);
+        const angle  = open ? target : target * CLOSED_FACTOR;
+        p.style.transform = `rotate(${angle}deg) scale(${scale})`;
+    });
+
+    if (open) {
+        if (!heartLoopActive) heartLoop();
+    } else {
+        heartLoopActive = false;
+        clearSpores();
+    }
+}
+
+function spawnHeart() {
+    if (!isLotoOpen) return;
+    const count = flowerWrap.querySelectorAll('.spore:not([data-closing])').length;
+    if (count >= MAX_SPORES) return;
+
+    const h = document.createElement('div');
+    h.className = 'spore';
+    h.style.left = (46 + Math.random() * 8) + '%';
+    h.style.top  = (58 + Math.random() * 10) + '%';
+
+    const drift  = ((Math.random() - 0.5) * 280).toFixed(0);
+    const rise   = (-90 - Math.random() * 160).toFixed(0);
+    const size   = (0.55 + Math.random() * 0.75).toFixed(2);
+    const bobDur = (2.6 + Math.random() * 2.2).toFixed(1);
+    const bobAmp = (8 + Math.random() * 14).toFixed(0);
+
+    h.style.setProperty('--drift',   drift + 'px');
+    h.style.setProperty('--rise',    rise  + 'px');
+    h.style.setProperty('--size',    size);
+    h.style.setProperty('--bob-dur', bobDur + 's');
+    h.style.setProperty('--bob-amp', bobAmp + 'px');
+
+    h.innerHTML = `<svg viewBox="0 0 24 24"><path d="${HEART_PATH}" fill="#ff4d94"/></svg>`;
+    flowerWrap.appendChild(h);
+
+    setTimeout(() => {
+        if (h.parentNode && !h.dataset.closing) h.classList.add('floating');
+    }, 2000);
+}
+
+function clearSpores() {
+    if (!flowerWrap) return;
+    flowerWrap.querySelectorAll('.spore').forEach(s => {
+        if (s.dataset.closing) return;
+        s.dataset.closing = '1';
+        try {
+            const t = getComputedStyle(s).transform;
+            s.style.transform = t;
+        } catch (e) {}
+        s.style.animation = 'none';
+        s.style.transition = 'opacity 0.8s ease-out, transform 0.8s ease-out';
+        void s.offsetWidth;
+        s.style.opacity = '0';
+        s.style.transform = s.style.transform + ' translateY(-40px)';
+        setTimeout(() => s.remove(), 900);
+    });
+}
+
+function heartLoop() {
+    if (!isLotoOpen) { heartLoopActive = false; return; }
+    heartLoopActive = true;
+    const count = flowerWrap.querySelectorAll('.spore:not([data-closing])').length;
+    if (count < MAX_SPORES) spawnHeart();
+    setTimeout(heartLoop, 900);
+}
+
+// =========================================================
+// ===== 10. LÓGICA DE LA CARTA (ANIMACIÓN DE FONDO) =======
+// =========================================================
+
+function openLetter() {
+    document.getElementById('letter-modal').classList.add('active');
+    startConfettiHearts();
+}
+
+function closeLetter() {
+    document.getElementById('letter-modal').classList.remove('active');
+    // Limpiar los corazones para que no se acumulen si se abre y cierra muchas veces
+    const container = document.getElementById('letter-confetti-container');
+    if (container) container.innerHTML = '';
+    if (confettiInterval) clearInterval(confettiInterval);
+}
+
+let confettiInterval;
+
+function startConfettiHearts() {
+    const container = document.getElementById('letter-confetti-container');
+    if (!container) return;
+    
+    // Limpiar corazones anteriores si los hay
+    container.innerHTML = '';
+    if (confettiInterval) clearInterval(confettiInterval);
+    
+    // Crear un corazón cada 300ms
+    confettiInterval = setInterval(() => {
+        const heart = document.createElement('div');
+        heart.className = 'confetti-heart';
+        heart.textContent = ['❤️', '💖', '💕', '💗', '💓', '♥️'][Math.floor(Math.random() * 6)];
+        
+        heart.style.left = (Math.random() * 100) + '%';
+        heart.style.animationDuration = (3 + Math.random() * 2) + 's, ' + (1.5 + Math.random()) + 's';
+        
+        container.appendChild(heart);
+        
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+        
+    }, 300);
+}
+
+// Cerrar carta al tocar el fondo oscuro
+document.getElementById('letter-modal')?.addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeLetter();
+    }
+});
+
+// ===== 11. INICIALIZACIÓN =====
 document.addEventListener('DOMContentLoaded', () => {
     let savedColor = localStorage.getItem('colorTheme') || 'verde-agua';
     if (savedColor === 'default') savedColor = 'verde-agua';
@@ -384,5 +541,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     updateTimer();
+    setInterval(updateTimer, 1000);
     setInterval(createFloatingHeart, 1200);
+    
+    // Texto de máquina de escribir al cargar la página por primera vez
+    typeWriter();
+    
+    // Iniciar la flor (crea los pétalos en el fondo)
+    setupLotus();
 });

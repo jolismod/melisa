@@ -12,10 +12,7 @@
     
     <title>❤️ Feliz Aniversario ❤️</title>
     
-    <!-- 🔗 CONEXIÓN #1: Hoja de estilos externa -->
     <link rel="stylesheet" href="styles.css">
-    
-    <!-- Librería externa de confeti -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 </head>
 <body>
@@ -31,49 +28,155 @@
         <button class="float-btn" id="palette-btn" onclick="togglePalette()">🎨</button>
     </div>
 
-    <!-- ==================== MENÚ PRINCIPAL ==================== -->
-    <div id="main-menu" class="view-section active">
-        <div class="menu-content">
-            <h1>❤️ Feliz Aniversario ❤️</h1>
-            <p>Un pequeño universo hecho para ti, mi amor.</p>
-            <div class="menu-grid">
-                <button class="menu-btn" onclick="openCategory('inicio')">🏠 Inicio</button>
-                <button class="menu-btn" onclick="openCategory('cosas-meli')">🌷 Gustos</button>
-                <button class="menu-btn" onclick="openCategory('mi-prioridad')">👑 Prioridad</button>
-                <button class="menu-btn" onclick="openCategory('dibujo')">🎨 Dibujos</button>
-                <button class="menu-btn" onclick="openCategory('cartas')">💌 Cartas</button>
-                <button class="menu-btn" onclick="openCategory('regalos')">🎁 Regalos</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== GALERÍA ==================== -->
-    <div id="category-view" class="view-section">
-        <div class="view-header">
-            <button class="back-btn" onclick="goToMenu()">⬅ Volver al Menú</button>
-            <h2 id="category-title">Título</h2>
-        </div>
-        <div class="grid-container" id="photo-grid"></div>
-    </div>
-
-    <!-- ==================== INICIO ==================== -->
-    <div id="inicio-view" class="view-section">
-        <div class="view-header">
-            <button class="back-btn" onclick="goToMenu()">⬅ Volver al Menú</button>
-        </div>
-        <div class="hero-content">
+    <!-- ==================== INICIO / MENÚ PRINCIPAL ==================== -->
+    <div id="inicio-view" class="view-section active">
+        <div class="hero-content" style="padding-bottom: 10px;">
             <h1 id="typewriter"></h1>
             <div class="love-timer" id="love-timer">aprx 5 a 6 meses</div>
             <img src="meli/ft14.jpeg" alt="portada" class="hero-img" onclick="showPoem(this)">
             <p>❤️espero que te guste amor❤️</p>
             <button class="cta-button" onclick="triggerConfetti()">❤️te amo❤️</button>
         </div>
+
+        <div class="menu-content" style="margin-top: 30px; padding-bottom: 40px;">
+            <h2 style="color: var(--primary-color); margin-bottom: 20px;">Nuestro Universo</h2>
+            <div class="menu-grid">
+                <button class="menu-btn" onclick="openCategory('cosas-meli')">🌷 Gustos</button>
+                <button class="menu-btn" onclick="openCategory('mi-prioridad')">👑 Prioridad</button>
+                <button class="menu-btn" onclick="openCategory('dibujo')">🎨 Dibujos</button>
+                <button class="menu-btn" onclick="openCategory('cartas')">💌 Cartas</button>
+                <button class="menu-btn" onclick="openCategory('regalos')">🎁 Regalos</button>
+                <button class="menu-btn" onclick="openCategory('animacion')" style="border-color: #ff4d94; color: #ff4d94; font-weight: 900;">🌸 Animación</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ANIMACIÓN FLOR DE LOTO ==================== -->
+    <div id="animacion-view" class="view-section">
+        <div class="view-header" style="position: absolute; top: 20px; left: 20px; z-index: 10; width: auto; border: none; margin: 0;">
+            <button class="back-btn" onclick="goToMenu()">⬅ Volver al Inicio</button>
+        </div>
+
+        <div class="lotus-scene" id="lotus-scene">
+            <!-- FOTO IZQUIERDA -->
+            <div class="lotus-photo left">
+                <img src="meli/ft15.jpeg" alt="Foto 1" onerror="this.style.display='none'">
+            </div>
+
+            <!-- FLOR -->
+            <div class="flower-wrap" id="flowerWrap">
+                <div class="glow"></div>
+
+                <svg class="flower" viewBox="0 0 500 560" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="petalOuter" cx="50%" cy="85%" r="75%">
+                            <stop offset="0%" stop-color="#ff4d94"/>
+                            <stop offset="55%" stop-color="#ff7eb3"/>
+                            <stop offset="100%" stop-color="#ffb3d1"/>
+                        </radialGradient>
+                        <radialGradient id="petalMid" cx="50%" cy="85%" r="75%">
+                            <stop offset="0%" stop-color="#ff6bb0"/>
+                            <stop offset="55%" stop-color="#ffa0c8"/>
+                            <stop offset="100%" stop-color="#ffd1e6"/>
+                        </radialGradient>
+                        <radialGradient id="petalInner" cx="50%" cy="85%" r="75%">
+                            <stop offset="0%" stop-color="#ff9fc8"/>
+                            <stop offset="55%" stop-color="#ffc4dc"/>
+                            <stop offset="100%" stop-color="#ffe8f2"/>
+                        </radialGradient>
+                        <radialGradient id="heartGrad" cx="35%" cy="30%" r="75%">
+                            <stop offset="0%" stop-color="#ff7eb3"/>
+                            <stop offset="50%" stop-color="#ff2d78"/>
+                            <stop offset="100%" stop-color="#b80044"/>
+                        </radialGradient>
+                        <linearGradient id="stemGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#4caf50"/>
+                            <stop offset="100%" stop-color="#1b5e20"/>
+                        </linearGradient>
+                        <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#66bb6a"/>
+                            <stop offset="100%" stop-color="#2e7d32"/>
+                        </linearGradient>
+                        <linearGradient id="leafGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#81c784"/>
+                            <stop offset="100%" stop-color="#388e3c"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- BASE VERDE -->
+                    <g id="base">
+                        <path d="M 250,480 C 160,470 120,430 140,390 C 175,400 215,435 250,480 Z" fill="url(#leafGrad)" stroke="#1b5e20" stroke-width="2"/>
+                        <path d="M 250,480 C 340,470 380,430 360,390 C 325,400 285,435 250,480 Z" fill="url(#leafGrad2)" stroke="#1b5e20" stroke-width="2"/>
+                        <path d="M 250,510 C 210,478 200,428 220,400 C 240,415 250,448 250,510 Z" fill="url(#leafGrad)" stroke="#1b5e20" stroke-width="2"/>
+                        <path d="M 250,510 C 290,478 300,428 280,400 C 260,415 250,448 250,510 Z" fill="url(#leafGrad2)" stroke="#1b5e20" stroke-width="2"/>
+                        <path d="M 250,380 C 248,420 252,460 250,505" stroke="url(#stemGrad)" stroke-width="9" fill="none" stroke-linecap="round"/>
+                        <ellipse cx="250" cy="505" rx="120" ry="14" fill="rgba(120, 200, 255, 0.15)"/>
+                    </g>
+
+                    <!-- PÉTALOS -->
+                    <g id="lotus" transform="translate(250, 380)"></g>
+
+                    <!-- CORAZÓN -->
+                    <g transform="translate(70, 60) scale(15)">
+                        <g class="heart" id="heart">
+                            <path d="M 12,21.35 l -1.45,-1.32 C 5.4,15.36 2,12.28 2,8.5 C 2,5.42 4.42,3 7.5,3 c 1.74,0 3.41,0.81 4.5,2.09 C 13.09,3.81 14.76,3 16.5,3 C 19.58,3 22,5.42 22,8.5 c 0,3.78 -3.4,6.86 -8.55,11.54 L 12,21.35 z" fill="url(#heartGrad)" stroke="rgba(200, 0, 60, 0.7)" stroke-width="0.12"/>
+                            <ellipse cx="8" cy="7" rx="2.2" ry="1.2" fill="rgba(255,255,255,0.5)" transform="rotate(-35 8 7)"/>
+                        </g>
+                    </g>
+
+                    <!-- MENSAJE -->
+                    <text class="message" x="250" y="192" text-anchor="middle">
+                        <tspan x="250" dy="0">mi amor te amo mucho,</tspan>
+                        <tspan x="250" dy="17">jamas te dejare sola</tspan>
+                        <tspan x="250" dy="17">sin importar lo que pase,</tspan>
+                        <tspan x="250" dy="17">yo te apoyo y confio en ti,</tspan>
+                        <tspan x="250" dy="17">yo solo quiero que nunca</tspan>
+                        <tspan x="250" dy="17">mas vuelvas a sufrir</tspan>
+                        <tspan x="250" dy="17">♥</tspan>
+                    </text>
+                </svg>
+
+                <div class="instruction">Toca la flor</div>
+            </div>
+
+            <!-- FOTO DERECHA -->
+            <div class="lotus-photo right">
+                <img src="meli/ft16.jpeg" alt="Foto 2" onerror="this.style.display='none'">
+            </div>
+        </div>
+
+        <!-- NUEVO BOTÓN PARA LA CARTA -->
+        <button class="open-letter-btn" onclick="openLetter()">💌 Leer mi carta</button>
+
+        <!-- NUEVO MODAL DE LA CARTA -->
+        <div id="letter-modal">
+            <div class="letter-bg-heart">
+                <svg viewBox="0 0 24 24"><path d="M 12,21.35 l -1.45,-1.32 C 5.4,15.36 2,12.28 2,8.5 C 2,5.42 4.42,3 7.5,3 c 1.74,0 3.41,0.81 4.5,2.09 C 13.09,3.81 14.76,3 16.5,3 C 19.58,3 22,5.42 22,8.5 c 0,3.78 -3.4,6.86 -8.55,11.54 L 12,21.35 z" fill="rgba(255, 255, 255, 0.15)"/></svg>
+            </div>
+            
+            <div class="letter-box">
+                <button class="close-letter" onclick="closeLetter()">✕</button>
+                <p class="letter-text">
+                    mi amor se que te lo repito mucho y te lo digo mucho pero quiero que sepas que nunca mas estaras sola, por que me tienes a mi, y que enserio quiero pasar el resto de mi vida junto a ti y se que apenas llevamos 6 meses pero no te imaginas lo feliz que me haces sentir, quiero que recuerdes que te nesesito para vivir, que ya no me imagino una vida sin ti por que enserio le diste sentido a mi vida y me encanta tenerte junto a mi, se que aveses no soy el mejor novio que exixte pero enserio me esfuerso mucho para poder darte todo lo que te mereses, y no perder esa sonrisa tan hermosa que tienes que me recuerda por que tengo que seguir vivo solo para poder verte feliz, me encanta la quimica y como convivimos es algo que jamas cambiaria por nada del mundo, solo te amo ati y jamas vere a otra con los mismos ojos con los que te miro a ti
+                </p>
+            </div>
+            <div id="letter-confetti-container"></div>
+        </div>
+    </div>
+
+    <!-- ==================== GALERÍA ==================== -->
+    <div id="category-view" class="view-section">
+        <div class="view-header">
+            <button class="back-btn" onclick="goToMenu()">⬅ Volver al Inicio</button>
+            <h2 id="category-title">Título</h2>
+        </div>
+        <div class="grid-container" id="photo-grid"></div>
     </div>
 
     <!-- ==================== CARTAS ==================== -->
     <div id="cartas-view" class="view-section">
         <div class="view-header">
-            <button class="back-btn" onclick="goToMenu()">⬅ Volver al Menú</button>
+            <button class="back-btn" onclick="goToMenu()">⬅ Volver al Inicio</button>
             <h2>💌 Tus Cartas</h2>
         </div>
         <div class="letters-container">
@@ -159,8 +262,6 @@
         </div>
     </div>
 
-    <!-- 🔗 CONEXIÓN #2: Script externo (al final del body) -->
     <script src="script.js"></script>
 </body>
-</html>
 </html>
